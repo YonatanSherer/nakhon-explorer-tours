@@ -7,7 +7,9 @@ module.exports = {
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',
-  			sm: 'calc(var(--radius) - 4px)'
+  			sm: 'calc(var(--radius) - 4px)',
+  			'organic': '120px 4px 120px 4px',
+  			'organic-alt': '4px 120px 4px 120px',
   		},
   		colors: {
   			background: 'hsl(var(--background))',
@@ -61,33 +63,31 @@ module.exports = {
   				ring: 'hsl(var(--sidebar-ring))'
   			}
   		},
-  		fontFamily: {
-  			heading: ['var(--font-heading)'],
-  			body: ['var(--font-body)'],
-  			display: ['var(--font-display)'],
-  			mono: ['var(--font-mono)']
-  		},
+		fontFamily: {
+			heading: ['var(--font-heading)'],
+			body: ['var(--font-body)'],
+			display: ['var(--font-display)'],
+			thai: ['var(--font-thai)'],
+			mono: ['var(--font-mono)']
+		},
   		keyframes: {
   			'accordion-down': {
-  				from: {
-  					height: '0'
-  				},
-  				to: {
-  					height: 'var(--radix-accordion-content-height)'
-  				}
+  				from: { height: '0' },
+  				to: { height: 'var(--radix-accordion-content-height)' }
   			},
   			'accordion-up': {
-  				from: {
-  					height: 'var(--radix-accordion-content-height)'
-  				},
-  				to: {
-  					height: '0'
-  				}
+  				from: { height: 'var(--radix-accordion-content-height)' },
+  				to: { height: '0' }
+  			},
+  			'slow-zoom': {
+  				'0%': { transform: 'scale(1)' },
+  				'100%': { transform: 'scale(1.05)' }
   			}
   		},
   		animation: {
   			'accordion-down': 'accordion-down 0.2s ease-out',
-  			'accordion-up': 'accordion-up 0.2s ease-out'
+  			'accordion-up': 'accordion-up 0.2s ease-out',
+  			'slow-zoom': 'slow-zoom 20s ease-in-out infinite alternate'
   		}
   	}
   },
