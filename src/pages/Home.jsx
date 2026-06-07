@@ -1,18 +1,18 @@
 import React from 'react';
 import { LanguageProvider } from '@/lib/LanguageContext';
 import ScrollProgress from '@/components/spa/ScrollProgress';
-import Header from '@/components/spa/Header';
-import HeroSection from '@/components/spa/HeroSection';
-import ServicesSection from '@/components/spa/ServicesSection';
-import PackagesSection from '@/components/spa/PackagesSection';
-import AboutSection from '@/components/spa/AboutSection';
-import GallerySection from '@/components/spa/GallerySection';
-import TestimonialsSection from '@/components/spa/TestimonialsSection';
-import FAQSection from '@/components/spa/FAQSection';
-import ContactSection from '@/components/spa/ContactSection';
-import Footer from '@/components/spa/Footer';
-import DemoBadge from '@/components/spa/DemoBadge';
-import FloatingCTA from '@/components/spa/FloatingCTA';
+import Header from '@/components/tour/Header';
+import HeroSection from '@/components/tour/HeroSection';
+import ToursSection from '@/components/tour/ToursSection';
+import PackagesSection from '@/components/tour/PackagesSection';
+import AboutSection from '@/components/tour/AboutSection';
+import GallerySection from '@/components/tour/GallerySection';
+import TestimonialsSection from '@/components/tour/TestimonialsSection';
+import FAQSection from '@/components/tour/FAQSection';
+import ContactSection from '@/components/tour/ContactSection';
+import Footer from '@/components/tour/Footer';
+import DemoBadge from '@/components/tour/DemoBadge';
+import FloatingCTA from '@/components/tour/FloatingCTA';
 
 export default function Home() {
   return (
@@ -22,7 +22,7 @@ export default function Home() {
         <Header />
         <main>
           <HeroSection />
-          <ServicesSection />
+          <ToursSection />
           <PackagesSection />
           <AboutSection />
           <GallerySection />
