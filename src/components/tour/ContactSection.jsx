@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useLang } from '@/lib/LanguageContext';
 import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from 'lucide-react';
@@ -17,6 +17,15 @@ export default function ContactSection() {
   const [formData, setFormData] = useState({ name: '', contact: '', tour: '', date: '', people: '', message: '' });
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
+
+  // Listen for tour pre-selection from tour cards / modal
+  useEffect(() => {
+    const handler = (e) => {
+      setFormData(prev => ({ ...prev, tour: e.detail }));
+    };
+    window.addEventListener('selectTour', handler);
+    return () => window.removeEventListener('selectTour', handler);
+  }, []);
 
   const contactInfo = [
     { icon: Phone, labelEn: 'Phone', labelTh: 'โทร', value: '+66 00 000 0000', href: 'tel:+66000000000' },

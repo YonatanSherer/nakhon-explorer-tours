@@ -37,7 +37,7 @@ export default function Header() {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           scrolled
             ? 'bg-background/92 backdrop-blur-md shadow-sm border-b border-border/30'
-            : 'bg-transparent'
+            : 'bg-gradient-to-b from-black/40 to-transparent'
         }`}
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -47,12 +47,14 @@ export default function Header() {
               href="#home"
               onClick={(e) => { e.preventDefault(); handleNavClick('#home'); }}
               className="flex items-center gap-2.5 group"
+            aria-label="Nakhon Explorer Tours – Home"
             >
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center group-hover:bg-accent transition-colors duration-300">
+              <div className={`w-8 h-8 rounded-lg flex items-center justify-center group-hover:bg-accent transition-colors duration-300 ${scrolled ? 'bg-primary' : 'bg-white/20'}`}>
                 <Compass className="w-4 h-4 text-primary-foreground" />
               </div>
-              <span className="font-display text-lg md:text-xl font-semibold text-primary tracking-wide leading-tight">
-                Nakhon Explorer
+              <span className={`font-display text-base md:text-lg font-semibold tracking-wide leading-tight transition-colors duration-300 ${scrolled ? 'text-primary' : 'text-white'}`}>
+                <span className="hidden md:inline">Nakhon Explorer Tours</span>
+                <span className="md:hidden">Nakhon Explorer</span>
               </span>
             </a>
 
@@ -63,9 +65,11 @@ export default function Header() {
                   key={item.href}
                   href={item.href}
                   onClick={(e) => { e.preventDefault(); handleNavClick(item.href); }}
-                  className={`px-3 py-2 text-sm font-medium text-foreground/70 hover:text-primary transition-colors rounded-lg hover:bg-primary/5 ${
-                    lang === 'th' ? 'font-thai' : ''
-                  }`}
+                  className={`px-3 py-2 text-sm font-medium transition-colors rounded-lg ${
+                    scrolled
+                      ? 'text-foreground/70 hover:text-primary hover:bg-primary/5'
+                      : 'text-white/85 hover:text-white hover:bg-white/10'
+                  } ${lang === 'th' ? 'font-thai' : ''}`}
                 >
                   {lang === 'en' ? item.en : item.th}
                 </a>
@@ -77,19 +81,23 @@ export default function Header() {
               {/* Language Toggle */}
               <button
                 onClick={() => setLang(lang === 'en' ? 'th' : 'en')}
-                className="flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-border/60 text-xs font-medium hover:bg-secondary transition-colors"
+                className={`flex items-center gap-1 px-2.5 py-1.5 rounded-full border text-xs font-medium transition-colors ${
+                  scrolled
+                    ? 'border-border/60 hover:bg-secondary'
+                    : 'border-white/30 hover:bg-white/10'
+                }`}
                 aria-label="Switch language"
               >
-                <span className={lang === 'en' ? 'text-primary font-semibold' : 'text-muted-foreground'}>EN</span>
-                <span className="text-border">/</span>
-                <span className={`${lang === 'th' ? 'text-primary font-semibold' : 'text-muted-foreground'} font-thai`}>ไทย</span>
+                <span className={lang === 'en' ? (scrolled ? 'text-primary font-semibold' : 'text-white font-semibold') : (scrolled ? 'text-muted-foreground' : 'text-white/60')}>EN</span>
+                <span className={scrolled ? 'text-border' : 'text-white/30'}>/</span>
+                <span className={`${lang === 'th' ? (scrolled ? 'text-primary font-semibold' : 'text-white font-semibold') : (scrolled ? 'text-muted-foreground' : 'text-white/60')} font-thai`}>ไทย</span>
               </button>
 
               {/* Book CTA */}
               <a
                 href="#contact"
                 onClick={(e) => { e.preventDefault(); handleNavClick('#contact'); }}
-                className={`hidden sm:inline-flex items-center px-5 py-2 rounded-full bg-accent text-white text-sm font-medium hover:bg-accent/90 transition-all shadow-sm hover:shadow-md ${
+                className={`hidden sm:inline-flex items-center px-5 py-2 rounded-full text-sm font-medium transition-all shadow-sm hover:shadow-md ${scrolled ? 'bg-accent text-white hover:bg-accent/90' : 'bg-white/15 text-white border border-white/30 hover:bg-white/25'} ${
                   lang === 'th' ? 'font-thai' : ''
                 }`}
               >
@@ -99,7 +107,7 @@ export default function Header() {
               {/* Mobile Menu Button */}
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="lg:hidden p-2 text-foreground/70 hover:text-primary transition-colors"
+                className={`lg:hidden p-2 transition-colors ${scrolled ? 'text-foreground/70 hover:text-primary' : 'text-white/85 hover:text-white'}`}
                 aria-label="Toggle menu"
               >
                 {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}

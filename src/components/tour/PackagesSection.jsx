@@ -5,71 +5,79 @@ import { Check, Sparkles } from 'lucide-react';
 
 const packages = [
   {
-    en: 'Quick City Explorer',
-    th: 'แพ็กเกจเที่ยวเมืองแบบสั้น',
+    en: 'Essential Explorer',
+    th: 'แพ็กเกจ Essential Explorer',
     price: '฿1,200',
     priceLabel: '/ group',
     priceLabelTh: '/ กลุ่ม',
     popular: false,
     featuresEn: [
-      '3-hour local city tour',
-      'Market or old town stop',
-      'Local viewpoint',
-      'Great for first-time visitors',
+      'Friendly local guide',
+      'Pre-planned tour route',
+      'English and Thai communication',
+      'Meeting-point pickup',
+      'Ideal for independent travelers',
     ],
     featuresTh: [
-      'ทัวร์เมือง 3 ชั่วโมง',
-      'แวะตลาดหรือย่านเมืองเก่า',
-      'จุดชมวิวท้องถิ่น',
-      'เหมาะสำหรับผู้มาเที่ยวครั้งแรก',
+      'ไกด์ท้องถิ่นที่เป็นกันเอง',
+      'เส้นทางทัวร์ที่วางแผนไว้แล้ว',
+      'สื่อสารได้ทั้งภาษาไทยและอังกฤษ',
+      'พบกันที่จุดนัดหมาย',
+      'เหมาะสำหรับนักเดินทางที่เดินทางด้วยตนเอง',
     ],
-    btnEn: 'Choose Package',
+    btnEn: 'Choose Essential',
     btnTh: 'เลือกแพ็กเกจนี้',
   },
   {
-    en: 'Culture Half-Day Trip',
-    th: 'แพ็กเกจวัฒนธรรมครึ่งวัน',
-    price: '฿1,800',
+    en: 'Comfort Explorer',
+    th: 'แพ็กเกจ Comfort Explorer',
+    price: '฿2,400',
     priceLabel: '/ group',
     priceLabelTh: '/ กลุ่ม',
     popular: true,
     badgeEn: 'Best Choice',
     badgeTh: 'แนะนำ',
     featuresEn: [
-      'Temple and culture route',
-      'Local guide',
-      'Photo stops',
-      'Flexible schedule',
+      'Friendly local guide',
+      'Private local transportation',
+      'Flexible pickup location',
+      'Planned photo and rest stops',
+      'Flexible itinerary adjustments',
     ],
     featuresTh: [
-      'เส้นทางวัดและวัฒนธรรม',
-      'ไกด์ท้องถิ่น',
-      'จุดถ่ายรูป',
-      'ปรับเวลาได้ยืดหยุ่น',
+      'ไกด์ท้องถิ่นที่เป็นกันเอง',
+      'รถรับส่งส่วนตัวในพื้นที่',
+      'เลือกจุดรับได้อย่างยืดหยุ่น',
+      'มีจุดพักและจุดถ่ายรูปตามแผน',
+      'ปรับเส้นทางได้ตามความเหมาะสม',
     ],
-    btnEn: 'Choose Package',
+    btnEn: 'Choose Comfort',
     btnTh: 'เลือกแพ็กเกจนี้',
   },
   {
-    en: 'Nature Full-Day Escape',
-    th: 'แพ็กเกจธรรมชาติเต็มวัน',
-    price: '฿2,500',
+    en: 'Complete Day Explorer',
+    th: 'แพ็กเกจ Complete Day Explorer',
+    price: '฿3,500',
     priceLabel: '/ group',
     priceLabelTh: '/ กลุ่ม',
     popular: false,
     featuresEn: [
-      'Waterfall or nature route',
-      'Scenic local spots',
-      'Comfortable travel pace',
-      'Best for nature lovers',
+      'Full-day private local experience',
+      'Local guide and private transportation',
+      'Hotel pickup and return',
+      'Flexible itinerary',
+      'Selected local refreshment or snack',
+      'Best for families and small groups',
     ],
     featuresTh: [
-      'เส้นทางน้ำตกหรือธรรมชาติ',
-      'จุดชมวิวและสถานที่ท้องถิ่น',
-      'เดินทางในจังหวะสบาย ๆ',
-      'เหมาะสำหรับคนรักธรรมชาติ',
+      'ทัวร์ส่วนตัวเต็มวัน',
+      'ไกด์ท้องถิ่นพร้อมรถรับส่งส่วนตัว',
+      'รับและส่งที่โรงแรม',
+      'ปรับแผนการเดินทางได้',
+      'มีเครื่องดื่มหรือของว่างท้องถิ่นที่เลือกไว้',
+      'เหมาะสำหรับครอบครัวและกลุ่มเล็ก',
     ],
-    btnEn: 'Choose Package',
+    btnEn: 'Choose Complete',
     btnTh: 'เลือกแพ็กเกจนี้',
   },
 ];
@@ -93,14 +101,20 @@ export default function PackagesSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-50px' }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-6"
         >
           <span className={`inline-block text-accent text-sm font-medium tracking-widest uppercase mb-3 ${isTh ? 'font-thai tracking-normal' : ''}`}>
-            {t('Ready to Go', 'พร้อมออกเดินทาง')}
+            {t('Service Levels', 'ระดับบริการ')}
           </span>
-          <h2 className={`font-display text-3xl md:text-5xl font-semibold text-foreground ${isTh ? 'font-thai text-2xl md:text-4xl' : ''}`}>
+          <h2 className={`font-display text-3xl md:text-5xl font-semibold text-foreground mb-4 ${isTh ? 'font-thai text-2xl md:text-4xl' : ''}`}>
             {t('Tour Packages', 'แพ็กเกจทัวร์')}
           </h2>
+          <p className={`text-foreground/60 max-w-2xl mx-auto text-base mb-12 ${isTh ? 'font-thai text-sm' : ''}`}>
+            {t(
+              'Choose the level of service that best fits your trip, from a simple guided experience to a complete private day tour.',
+              'เลือกระดับบริการที่เหมาะกับทริปของคุณ ตั้งแต่บริการไกด์แบบเรียบง่ายไปจนถึงทัวร์ส่วนตัวเต็มวันแบบครบถ้วน'
+            )}
+          </p>
         </motion.div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 items-start">
@@ -131,7 +145,8 @@ export default function PackagesSection() {
                   {isTh ? pkg.th : pkg.en}
                 </h3>
                 <div className="flex items-baseline gap-1">
-                  <span className="text-4xl font-display font-bold">{pkg.price}</span>
+                  <span className="text-3xl font-display font-bold">{t('From', 'เริ่มต้น')}</span>
+                  <span className="text-4xl font-display font-bold ml-1">{pkg.price}</span>
                   <span className={`text-sm opacity-60 ${isTh ? 'font-thai' : ''}`}>
                     {isTh ? pkg.priceLabelTh : pkg.priceLabel}
                   </span>
@@ -163,6 +178,20 @@ export default function PackagesSection() {
             </motion.div>
           ))}
         </div>
+
+        {/* Disclaimer note */}
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className={`text-center text-xs text-foreground/40 mt-10 max-w-2xl mx-auto leading-relaxed ${isTh ? 'font-thai' : ''}`}
+        >
+          {t(
+            'Tour entrance fees, meals, and additional activities may vary depending on the selected itinerary. All prices shown are demo placeholders.',
+            'ค่าเข้าชมสถานที่ อาหาร และกิจกรรมเพิ่มเติมอาจแตกต่างกันตามเส้นทางที่เลือก ราคาทั้งหมดเป็นข้อมูลตัวอย่างสำหรับเว็บไซต์สาธิต'
+          )}
+        </motion.p>
       </div>
     </section>
   );

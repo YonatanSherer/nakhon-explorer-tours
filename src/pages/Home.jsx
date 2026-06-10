@@ -5,6 +5,7 @@ import Header from '@/components/tour/Header';
 import HeroSection from '@/components/tour/HeroSection';
 import ToursSection from '@/components/tour/ToursSection';
 import PackagesSection from '@/components/tour/PackagesSection';
+import HowItWorksSection from '@/components/tour/HowItWorksSection';
 import AboutSection from '@/components/tour/AboutSection';
 import GallerySection from '@/components/tour/GallerySection';
 import TestimonialsSection from '@/components/tour/TestimonialsSection';
@@ -24,6 +25,7 @@ export default function Home() {
           <HeroSection />
           <ToursSection />
           <PackagesSection />
+          <HowItWorksSection />
           <AboutSection />
           <GallerySection />
           <TestimonialsSection />
